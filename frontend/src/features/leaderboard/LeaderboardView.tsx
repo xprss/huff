@@ -27,12 +27,14 @@ export function LeaderboardView({
   leaderboards,
   activeGame,
   onChangeGame,
-  onOpenPlayer
+  onOpenPlayer,
+  showHexatrap
 }: {
   leaderboards: LeaderboardsDto;
   activeGame: LeaderboardGame;
   onChangeGame: (game: LeaderboardGame) => void;
   onOpenPlayer: (nickname: string) => void;
+  showHexatrap: boolean;
 }) {
   const [activeTab, setActiveTab] = React.useState<LeaderboardTab>("weekly");
   const period = leaderboards[activeTab];
@@ -40,7 +42,7 @@ export function LeaderboardView({
   return (
     <section className="leaderboard-view" aria-label="Classifica">
       <div className="leaderboard-games" role="tablist" aria-label="Gioco della classifica">
-        {GAME_TABS.map((game) => (
+        {GAME_TABS.filter((game) => showHexatrap || game.id !== "hexatrap").map((game) => (
           <button
             key={game.id}
             type="button"

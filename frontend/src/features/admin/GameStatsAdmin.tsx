@@ -55,8 +55,9 @@ function summaryDateLabel(date: string) {
   return new Date(`${date}T00:00:00Z`).toLocaleDateString("it-IT", { dateStyle: "long", timeZone: "UTC" });
 }
 
-export function GameStatsAdmin({ adminId, onAuthRequired, onError }: {
+export function GameStatsAdmin({ adminId, onAuthRequired, onError, showHexatrap }: {
   adminId: string;
+  showHexatrap: boolean;
   onAuthRequired: (error: unknown) => boolean;
   onError: (message: string) => void;
 }) {
@@ -107,7 +108,8 @@ export function GameStatsAdmin({ adminId, onAuthRequired, onError }: {
     }
   });
   const options = (suggestions.data ?? []).filter((user) => !selected.some((item) => item.nickname === user.nickname));
-  const gameOptions = GAME_OPTIONS.filter((game) => !selectedGames.includes(game.id)
+  const visibleGames = showHexatrap ? GAME_OPTIONS : GAME_OPTIONS.filter((game) => game.id !== "hexatrap");
+  const gameOptions = visibleGames.filter((game) => !selectedGames.includes(game.id)
     && `${game.id} ${game.label}`.toLowerCase().includes(mention?.query.toLowerCase() ?? ""));
 
   React.useEffect(() => {
@@ -386,7 +388,7 @@ export function GameStatsAdmin({ adminId, onAuthRequired, onError }: {
           <button className="game-stats-send" type="submit" disabled={streaming || loadingThread || !message.trim() || Boolean(dateCommand)} aria-label="Invia domanda">{streaming ? <LoaderCircle className="spin" size={18} /> : <Send size={18} />}</button>
         </div>
         {dateCommand ? <div className="game-stats-date-picker" aria-label={`Seleziona ${dateCommand === "startdate" ? "la data iniziale" : "la data finale"}`}><CalendarDays size={15} /><span>{dateCommand === "startdate" ? "Data iniziale" : "Data finale"}</span><input autoFocus type="date" value={dateCommand === "startdate" ? from : to} min={dateCommand === "enddate" ? from || undefined : undefined} max={dateCommand === "startdate" ? to || undefined : undefined} onChange={(event) => chooseDate(event.target.value)} /></div> : null}
-        {mention && ((mention.type === "user" && selected.length < MAX_USERS) || (mention.type === "game" && selectedGames.length < GAME_OPTIONS.length)) ? <div className="game-stats-suggestions" role="listbox" aria-label={mention.type === "user" ? "Utenti" : "Giochi"}>
+        {mention && ((mention.type === "user" && selected.length < MAX_USERS) || (mention.type === "game" && selectedGames.length < visibleGames.length)) ? <div className="game-stats-suggestions" role="listbox" aria-label={mention.type === "user" ? "Utenti" : "Giochi"}>
           {mention.type === "user" && suggestions.isFetching && !suggestions.data ? <div className="game-stats-suggestion-hint">Cerco utenti…</div> : null}
           {mention.type === "user" && !suggestions.isFetching && options.length === 0 ? <div className="game-stats-suggestion-hint">Nessun utente trovato.</div> : null}
           {mention.type === "game" && gameOptions.length === 0 ? <div className="game-stats-suggestion-hint">Nessun gioco trovato.</div> : null}

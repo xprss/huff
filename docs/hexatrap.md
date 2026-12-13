@@ -129,9 +129,14 @@ restituisce 409, e le azioni di un account sono serializzate.
   `POST /api/admin/hexatrap/cases/{date}/generate` (202; solo da oggi ai
   prossimi 7 giorni e se nessuno ha ancora giocato quella data).
 
-Finché `HEXATRAP_ENABLED` è `false` il gioco è un'anteprima per i soli admin:
-`/api/me` restituisce `hexatrapAvailable` e `hexatrapPublic`, e per gli altri
-le rotte di gioco rispondono 404.
+Hexatrap è **disabilitato** per impostazione predefinita: con
+`HEXATRAP_ENABLED=false` e `HEXATRAP_PREVIEW=false` è nascosto a tutti, admin
+compresi (selettore dei giochi, classifiche, statistiche, profili, sezione admin
+dei casi e hexAI), lo scheduler non genera casi e la rigenerazione manuale
+risponde 404. Con `HEXATRAP_PREVIEW=true` torna l'anteprima per i soli admin;
+con `HEXATRAP_ENABLED=true` è pubblico. `/api/me` restituisce
+`hexatrapAvailable` e `hexatrapPublic`; chi non ha accesso riceve 404 dalle
+rotte `/api/hexatrap/*`.
 
 ## Persistenza
 
@@ -146,7 +151,8 @@ reperto per partita). Il ruolo statistico in sola lettura non riceve accesso a
 
 ```bash
 HEXATRAP_ENABLED=false                    # true: pubblico per tutti
-HEXATRAP_GENERATION_ENABLED=true
+HEXATRAP_PREVIEW=false                    # true: anteprima per i soli admin
+HEXATRAP_GENERATION_ENABLED=true          # attivo solo se pubblico o in anteprima
 HEXATRAP_GENERATION_CRON=0 0 0 * * ?
 HEXATRAP_GENERATION_RETRY_CRON=0 */15 * * * ?
 HEXATRAP_LOOKAHEAD_DAYS=1

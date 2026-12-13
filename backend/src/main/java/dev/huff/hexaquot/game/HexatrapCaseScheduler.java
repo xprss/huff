@@ -20,7 +20,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 /**
  * Every midnight the agent writes the upcoming cases (today and the lookahead days, by default
  * tomorrow), so a case is ready a full day before players need it. A retry job and a startup
- * check fill any missing or failed date. Generation runs on a background thread.
+ * check fill any missing or failed date. Generation runs on a background thread. Nothing is
+ * generated while Hexatrap is disabled (neither public nor in admin preview).
  */
 @ApplicationScoped
 public class HexatrapCaseScheduler {
@@ -29,6 +30,7 @@ public class HexatrapCaseScheduler {
     @Inject HexatrapCaseGenerator generator;
     @Inject HexatrapAgentClient client;
     @Inject DailyGameService clock;
+    @Inject HexatrapAccess access;
 
     @ConfigProperty(name = "app.hexatrap.generation.enabled", defaultValue = "true")
     boolean enabled;
@@ -56,7 +58,7 @@ public class HexatrapCaseScheduler {
     }
 
     public void ensureUpcoming() {
-        if (!enabled) return;
+        if (!enabled || !access.active()) return;
         if (!client.configured()) {
             LOG.debug("Hexatrap generation skipped: the agent token is not configured.");
             return;
@@ -65,9 +67,9 @@ public class HexatrapCaseScheduler {
         for (int offset = 0; offset <= Math.max(0, lookaheadDays); offset++) enqueue(today.plusDays(offset).toString(), false);
     }
 
-    /** Queues the generation of a date; false when it is already queued or the agent is not configured. */
+    /** Queues the generation of a date; false when Hexatrap is disabled, the date is already queued or the agent is not configured. */
     public boolean enqueue(String date, boolean replaceReady) {
-        if (!client.configured() || !queued.add(date)) return false;
+        if (!access.active() || !client.configured() || !queued.add(date)) return false;
         try {
             executor.execute(() -> {
                 try {

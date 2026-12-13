@@ -144,7 +144,7 @@ export function App() {
   const meQuery = useQuery(meQueryOptions());
   const me = meQuery.data ?? null;
   const isLoggedIn = Boolean(me?.loggedIn);
-  // Hexatrap is public, or an admin-only preview until the backend flag is enabled.
+  // Hexatrap is public, an admin-only preview, or disabled (hidden to everyone) per the backend flags.
   const hexatrapAvailable = Boolean(me?.hexatrapAvailable);
   const hexatrapPreview = hexatrapAvailable && !me?.hexatrapPublic;
   const pendingAlertsQuery = useQuery({
@@ -180,6 +180,9 @@ export function App() {
   React.useEffect(() => {
     if (me && activeRoute === "hexatrap" && !hexatrapAvailable) setActiveRoute("games");
   }, [me, activeRoute, hexatrapAvailable, setActiveRoute]);
+  React.useEffect(() => {
+    if (me && !hexatrapAvailable && leaderboardGame === "hexatrap") setLeaderboardGame("overall");
+  }, [me, hexatrapAvailable, leaderboardGame]);
   const hexatrapTodayQuery = useQuery({ ...hexatrapTodayQueryOptions(), enabled: isLoggedIn && hexatrapAvailable });
   const hexatrapStatsQuery = useQuery({ ...hexatrapStatsQueryOptions(), enabled: isLoggedIn && hexatrapAvailable });
   const hexaecoTodayQuery = useQuery({ ...hexaecoTodayQueryOptions(), enabled: isLoggedIn });
@@ -945,7 +948,7 @@ export function App() {
               <LoadingSpinner />
             </div>
           ) : activeRoute === "stats" ? (
-            <StatsView stats={statsSet} active={statsInitialGame} onChangeGame={setStatsInitialGame} />
+            <StatsView stats={statsSet} active={statsInitialGame} onChangeGame={setStatsInitialGame} showHexatrap={hexatrapAvailable} />
           ) : activeRoute === "leaderboard" ? (
             leaderboardsQuery.isPending ? (
               <div className="play-area"><LoadingSpinner /></div>
@@ -954,6 +957,7 @@ export function App() {
                 leaderboards={leaderboardsQuery.data}
                 activeGame={leaderboardGame}
                 onChangeGame={setLeaderboardGame}
+                showHexatrap={hexatrapAvailable}
                 onOpenPlayer={(nickname) => {
                   window.location.hash = playerHash(nickname);
                 }}
@@ -965,13 +969,14 @@ export function App() {
             publicPlayerQuery.isPending ? (
               <div className="play-area"><LoadingSpinner /></div>
             ) : publicPlayerQuery.data ? (
-              <PublicProfileView profile={publicPlayerQuery.data} />
+              <PublicProfileView profile={publicPlayerQuery.data} showHexatrap={hexatrapAvailable} />
             ) : (
               <div className="play-area">Giocatore non trovato.</div>
             )
           ) : activeRoute === "profile" && me?.user ? (
             <ProfileView
               onOpenStats={(game) => { setStatsInitialGame(game); setActiveRoute("stats"); }}
+              showHexatrap={hexatrapAvailable}
               user={me.user}
               stats={statsSet}
               editing={profileEditing}
@@ -987,7 +992,8 @@ export function App() {
               canViewPlayers={canViewPlayers}
               canManagePlayers={canManagePlayers}
               canManageHexaflowPuzzles={canManageHexaflowPuzzles}
-              canManageHexatrapCases={canManageHexatrapCases}
+              canManageHexatrapCases={canManageHexatrapCases && hexatrapAvailable}
+              showHexatrap={hexatrapAvailable}
               onAuthRequired={handleAuthRequired}
               onSuccess={(message) => showToast(message, "success")}
               onError={(message) => showToast(message, "error")}

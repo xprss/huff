@@ -16,13 +16,15 @@ export function ProfileView({
   onSave,
   onSaveAvatar,
   onSuccess,
-  onError
+  onError,
+  showHexatrap
 }: {
   user: UserDto;
   stats: StatsSetDto;
   editing: boolean;
   onEditingChange: (editing: boolean) => void;
   onOpenStats: (game: StatsGame) => void;
+  showHexatrap: boolean;
   onSave: (profile: ProfileUpdateDto) => Promise<UserDto>;
   onSaveAvatar: (photo: Blob | null) => Promise<UserDto>;
   onSuccess: (message: string) => void;
@@ -58,7 +60,7 @@ export function ProfileView({
       <section className="my-profile-section" aria-labelledby="profile-games-title">
         <h3 id="profile-games-title">I tuoi giochi</h3>
         <div className="my-profile-games">
-          {games.map((game) => (
+          {games.filter((game) => showHexatrap || game.id !== "hexatrap").map((game) => (
             <button
               key={game.id}
               className={`my-profile-game my-profile-game--${game.kind}`}
