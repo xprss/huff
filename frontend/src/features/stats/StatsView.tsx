@@ -12,10 +12,10 @@ const RANK_LABELS: Readonly<Record<HexahackRank, string>> = {
   TRACED: "Traced"
 };
 
-export function StatsTabs({ active, onChange }: { active: StatsGame; onChange: (game: StatsGame) => void }) {
+export function StatsTabs({ active, onChange, showHexatrap }: { active: StatsGame; onChange: (game: StatsGame) => void; showHexatrap: boolean }) {
   return (
     <div className="game-stats-tabs" role="tablist" aria-label="Gioco">
-      {([['overall', 'Tutti'], ['hexaword', 'Hexaword'], ['hexahack', 'Hexahack'], ['hexasky', 'Hexasky'], ['hexaflow', 'Hexaflow'], ['hexastar', 'Hexastar'], ['hexaeco', 'Hexaeco'], ['hexatrap', 'Hexatrap']] as const).map(([id, label]) =>
+      {([['overall', 'Tutti'], ['hexaword', 'Hexaword'], ['hexahack', 'Hexahack'], ['hexasky', 'Hexasky'], ['hexaflow', 'Hexaflow'], ['hexastar', 'Hexastar'], ['hexaeco', 'Hexaeco'], ['hexatrap', 'Hexatrap']] as const).filter(([id]) => showHexatrap || id !== "hexatrap").map(([id, label]) =>
         <button key={id} type="button" role="tab" aria-selected={active === id} className={active === id ? "selected" : ""} onClick={() => onChange(id)}>{label}</button>
       )}
     </div>
@@ -72,16 +72,18 @@ export function HexatrapStatsPanel({ stats }: { stats: HexatrapStatsDto }) {
   return <><div className="stat-grid"><Metric label="Iniziati" value={stats.started}/><Metric label="Risolti" value={stats.won}/><Metric label="Mancati" value={stats.lost}/><Metric label="Serie" value={stats.currentStreak}/><Metric label="Record serie" value={stats.maxStreak}/><Metric label="Punti medi" value={Math.round(stats.averagePoints)}/><Metric label="Punti migliori" value={stats.bestPoints ?? "—"}/><Metric label="Minuti medi" value={stats.averageMinutes.toFixed(0)}/></div><p className="account-note">Punti medi e migliori si riferiscono ai casi risolti; i minuti medi a tutti i verdetti.</p></>;
 }
 
-export function StatsView({ stats, active, onChangeGame }: {
+export function StatsView({ stats, active: requested, onChangeGame, showHexatrap }: {
   stats: StatsSetDto;
   active: StatsGame;
   onChangeGame: (game: StatsGame) => void;
+  showHexatrap: boolean;
 }) {
+  const active: StatsGame = !showHexatrap && requested === "hexatrap" ? "overall" : requested;
   const selected = active === "hexahack" || active === "hexasky" || active === "hexaflow" || active === "hexaeco" || active === "hexatrap" ? null : stats[active];
   const titles = { overall: "Il quadro completo", hexaword: "Le tue parole vincenti", hexahack: "La tua maestria nei codici", hexasky: "La tua prospettiva", hexaflow: "Il tuo Flusso", hexastar: "Le tue intuizioni", hexaeco: "La tua sincronia", hexatrap: "Le tue deduzioni" };
   return (
     <section className="stats-view" aria-label="Le tue statistiche">
-      <StatsTabs active={active} onChange={onChangeGame} />
+      <StatsTabs active={active} onChange={onChangeGame} showHexatrap={showHexatrap} />
       <section className="account-panel stats-detail" aria-label={titles[active]}>
         <h3>{titles[active]}</h3>
         {active === "hexatrap" ? <HexatrapStatsPanel stats={stats.hexatrap}/> : active === "hexahack" ? <HexahackStatsPanel stats={stats.hexahack} /> : active === "hexasky" ? <HexaskyStatsPanel stats={stats.hexasky} /> : active === "hexaflow" ? <HexaflowStatsPanel stats={stats.hexaflow}/> : active === "hexaeco" ? <HexaecoStatsPanel stats={stats.hexaeco}/> : <StatsPanel stats={selected} />}

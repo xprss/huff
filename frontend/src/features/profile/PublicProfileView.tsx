@@ -3,7 +3,7 @@ import { HexahackStatsPanel, HexaskyStatsPanel, HexaflowStatsPanel, HexaecoStats
 import type { PublicPlayerProfileDto } from "../../types";
 import { ProfileIdentityCard, ProfileSummaryCard } from "./ProfileParts";
 
-export function PublicProfileView({ profile }: { profile: PublicPlayerProfileDto }) {
+export function PublicProfileView({ profile, showHexatrap }: { profile: PublicPlayerProfileDto; showHexatrap: boolean }) {
   const [activeStats, setActiveStats] = React.useState<StatsGame>("overall");
   const stats = { overall: profile.overallStats, hexaword: profile.hexawordStats, hexahack: profile.hexahackStats, hexasky: profile.hexaskyStats, hexaflow: profile.hexaflowStats, hexastar: profile.hexastarStats, hexaeco: profile.hexaecoStats, hexatrap: profile.hexatrapStats };
   return (
@@ -17,7 +17,7 @@ export function PublicProfileView({ profile }: { profile: PublicPlayerProfileDto
       <ProfileSummaryCard stats={profile.overallStats} medals={profile.medals} />
       <section className="my-profile-section" aria-labelledby="public-profile-stats-title">
         <h3 id="public-profile-stats-title">Statistiche</h3>
-        <StatsTabs active={activeStats} onChange={setActiveStats} />
+        <StatsTabs active={activeStats} onChange={setActiveStats} showHexatrap={showHexatrap} />
         <div className="account-panel stats-detail">
           {activeStats === "hexatrap" ? <HexatrapStatsPanel stats={stats.hexatrap} /> : activeStats === "hexahack" ? <HexahackStatsPanel stats={stats.hexahack} /> : activeStats === "hexasky" ? <HexaskyStatsPanel stats={stats.hexasky} /> : activeStats === "hexaflow" ? <HexaflowStatsPanel stats={stats.hexaflow} /> : activeStats === "hexaeco" ? <HexaecoStatsPanel stats={stats.hexaeco} /> : <StatsPanel stats={stats[activeStats]} />}
         </div>

@@ -56,8 +56,9 @@ and the key facts. Every night `hexatrapAuthorAgent` (Mastra,
 `openai/gpt-6-luna`) writes the next day's case; the backend validates it
 exhaustively, has `hexatrapAuditorAgent` back-translate every sentence to check
 it says exactly what its formula says, and sends specific feedback until a case
-passes. Players never interact with the AI. Until `HEXATRAP_ENABLED=true` only
-admins can play the cases (preview). Rules, the case language, validation,
+passes. Players never interact with the AI. Hexatrap is currently disabled:
+it is hidden to everyone and no case is generated unless `HEXATRAP_PREVIEW=true`
+(admin-only preview) or `HEXATRAP_ENABLED=true` (public). Rules, the case language, validation,
 generation, API and configuration are in [docs/hexatrap.md](docs/hexatrap.md).
 
 ## Word explanations

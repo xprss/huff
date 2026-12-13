@@ -33,6 +33,7 @@ public class HexatrapAdminService {
     @Inject HexatrapAgentClient client;
     @Inject DailyGameService clock;
     @Inject ObjectMapper mapper;
+    @Inject HexatrapAccess access;
 
     @ConfigProperty(name = "app.hexatrap.generation.lookahead-days", defaultValue = "1")
     int lookaheadDays;
@@ -109,7 +110,8 @@ public class HexatrapAdminService {
         }
     }
 
-    private static void require(AppUser user) {
+    private void require(AppUser user) {
+        if (!access.active()) throw new NotFoundException("Hexatrap è disabilitato.");
         if (user == null || user.admin() == null || !user.admin().canManageHexatrapCases())
             throw new ForbiddenException("Privilegio casi Hexatrap richiesto.");
     }

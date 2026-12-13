@@ -171,16 +171,26 @@ class HexatrapDailyGameServiceTest {
     }
 
     @Test
-    void previewIsReservedToAdminsUntilPublished() {
+    void disabledByDefaultThenPreviewForAdminsThenPublic() {
         HexatrapAccess access = new HexatrapAccess();
         AppUser player = new AppUser("p", null, "P", "@p", null, null, null, false, null);
         AppUser admin = new AppUser("a", null, "A", "@a", null, null, null, false, new AdminPrivileges(false, false, false, false, false, false));
         access.enabled = false;
+        access.preview = false;
+        assertFalse(access.available(player));
+        assertFalse(access.available(admin));
+        assertFalse(access.isPublic());
+        assertFalse(access.active());
+        access.preview = true;
         assertFalse(access.available(player));
         assertTrue(access.available(admin));
         assertFalse(access.isPublic());
+        assertTrue(access.active());
+        access.preview = false;
         access.enabled = true;
         assertTrue(access.available(player));
+        assertTrue(access.available(admin));
+        assertTrue(access.active());
     }
 
     @Test @TestTransaction

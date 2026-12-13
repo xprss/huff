@@ -36,6 +36,7 @@ export function AdminView({
   canManagePlayers,
   canManageHexaflowPuzzles,
   canManageHexatrapCases,
+  showHexatrap,
   onAuthRequired,
   onSuccess,
   onError
@@ -45,6 +46,7 @@ export function AdminView({
   canManagePlayers: boolean;
   canManageHexaflowPuzzles: boolean;
   canManageHexatrapCases: boolean;
+  showHexatrap: boolean;
   onAuthRequired: (error: unknown) => boolean;
   onSuccess: (message: string) => void;
   onError: (message: string) => void;
@@ -191,7 +193,7 @@ export function AdminView({
     ))}
   </nav>;
 
-  if (adminSection === "stats-ai") return <>{sections}<GameStatsAdmin adminId={adminId} onAuthRequired={onAuthRequired} onError={onError} /></>;
+  if (adminSection === "stats-ai") return <>{sections}<GameStatsAdmin adminId={adminId} onAuthRequired={onAuthRequired} onError={onError} showHexatrap={showHexatrap} /></>;
   if (adminSection === "alerts") return <>{sections}<AlertAdmin onSuccess={onSuccess} onError={onError} /></>;
   if (adminSection === "hexatrap") return <>{sections}<HexatrapCaseAdmin onSuccess={onSuccess} onError={onError} /></>;
   if (adminSection === "hexaflow") return <>

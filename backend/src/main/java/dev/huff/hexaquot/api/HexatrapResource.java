@@ -2,6 +2,7 @@ package dev.huff.hexaquot.api;
 
 import dev.huff.hexaquot.auth.ResolvedUser;
 import dev.huff.hexaquot.auth.UserService;
+import dev.huff.hexaquot.game.HexatrapAccess;
 import dev.huff.hexaquot.game.HexatrapDailyGameService;
 import dev.huff.hexaquot.game.HexatrapDtos.ClueRequest;
 import dev.huff.hexaquot.game.HexatrapDtos.QuestionRequest;
@@ -19,6 +20,7 @@ public class HexatrapResource {
     @Inject UserService userService;
     @Inject HexatrapDailyGameService service;
     @Inject LeaderboardService leaderboard;
+    @Inject HexatrapAccess access;
 
     @GET @Path("/today")
     public Response today(@CookieParam("huff_session") String session) {
@@ -42,12 +44,22 @@ public class HexatrapResource {
 
     @GET @Path("/stats")
     public Response stats(@CookieParam("huff_session") String session) {
-        return run(session, user -> service.statsForUserId(user.user().id()));
+        return run(session, user -> {
+            requireAccess(user);
+            return service.statsForUserId(user.user().id());
+        });
     }
 
     @GET @Path("/leaderboards")
     public Response leaderboards(@CookieParam("huff_session") String session) {
-        return run(session, user -> leaderboard.leaderboards(LeaderboardRepository.Board.HEXATRAP));
+        return run(session, user -> {
+            requireAccess(user);
+            return leaderboard.leaderboards(LeaderboardRepository.Board.HEXATRAP);
+        });
+    }
+
+    private void requireAccess(ResolvedUser user) {
+        if (!access.available(user.user())) throw new NotFoundException("Hexatrap non è ancora disponibile.");
     }
 
     private Response run(String session, Function<ResolvedUser, Object> action) {
