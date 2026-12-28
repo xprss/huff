@@ -164,10 +164,10 @@ export function HexastarView({
 
   return <section className="hexastar-shell" aria-label="Hexastar">
     <header className="sky-heading">
-      <div><p className="eyebrow">Hexastar</p><h2>Componi la parola</h2></div>
+      <div><h2>Hexastar</h2></div>
       <button className="tutorial-help" type="button" onClick={() => setTutorialOpen(true)} aria-label="Come si gioca"><CircleHelp size={20}/></button>
     </header>
-    <p className="sky-intro">Inserisci sillabe complete. I colori indicano posizione corretta, presenza altrove o assenza.</p>
+    <p className="sky-intro">Trova la parola una sillaba alla volta. S1, S2 e S3 dicono in quale sillaba va la lettera.</p>
 
     <div className="hexastar-board" ref={boardRef} role="region" aria-label="Tentativi e soluzione" aria-live="polite" tabIndex={0}>
       <div className="hexastar-attempts" aria-label="Tentativi precedenti">
@@ -190,12 +190,10 @@ export function HexastarView({
               <SyllableLetters syllable={syllables[index] ?? ""} length={length} feedback={pendingAttempt?.tiles[index]}/>
             </button>)}
           </div>
-          <small>{complete ? "Parola pronta" : `Sillaba ${selected + 1}: ${syllables[selected]?.length ?? 0}/${lengths[selected]}`}</small>
         </div>
       ) : (
         <div className={`hexastar-terminal ${game?.status.toLowerCase()}`}>
           <strong>{game?.solutionSyllables?.join("")}</strong>
-          <span>{game?.solutionSyllables?.join(" · ")}</span>
         </div>
       )}
 
@@ -221,7 +219,6 @@ export function HexastarView({
 function AttemptRow({ attempt, lengths }: { attempt: HexastarAttemptDto; lengths: readonly number[] }) {
   return <div className="hexastar-attempt-row" aria-label={`Tentativo ${attempt.sequence}`}>
     {attempt.tiles.map((tile, index) => <div className={`hexastar-attempt-tile ${tile.state.toLowerCase()}`} style={{ flexGrow: lengths[index] }} key={index}>
-      <span className="hexastar-syllable-label">Sillaba {index + 1}</span>
       <SyllableLetters syllable={tile.syllable} length={lengths[index]} feedback={tile}/>
     </div>)}
   </div>;

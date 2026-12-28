@@ -963,7 +963,7 @@ export function App() {
                 }}
               />
             ) : (
-              <div className="play-area">Impossibile caricare la leaderboard.</div>
+              <div className="play-area">Impossibile caricare la classifica.</div>
             )
           ) : activeRoute === "player" ? (
             publicPlayerQuery.isPending ? (
@@ -1025,7 +1025,7 @@ export function App() {
               inputBlocked={showInfo || showNotificationPrompt || Boolean(pendingAlert) || showActionsMenu}
               onError={error => { handleAuthRequired(error); }}
               onComplete={(result) => {
-                if (result.outcome === "SOLVED") { showToast("Caso risolto!", "success"); void launchVictoryConfetti(); }
+                if (result.outcome === "SOLVED") { showToast("Caso risolto.", "success"); void launchVictoryConfetti(); }
                 else showToast("Verdetto emesso: scopri com'è andata.", "neutral");
               }}
             /> : <div className="eco-save-error"><p>Non riesco a caricare Hexatrap.</p><button type="button" onClick={() => void hexatrapTodayQuery.refetch()}>Riprova</button></div>
@@ -1035,7 +1035,7 @@ export function App() {
               userId={me.user.id}
               inputBlocked={showInfo || showNotificationPrompt || Boolean(pendingAlert) || showActionsMenu}
               onSubmit={(request) => hexaecoSubmitMutation.mutateAsync(request)}
-              onComplete={() => showToast("Hexaeco completato. In perfetta sincronia!", "success")}
+              onComplete={() => showToast("Hexaeco completato.", "success")}
               onError={(error) => { handleAuthRequired(error); }}
             /> : <div className="eco-save-error"><p>Non riesco a caricare la sfida di oggi.</p><button type="button" onClick={() => void hexaecoTodayQuery.refetch()}>Riprova</button></div>
           ) : activeRoute === "hexahack" && hexahackToday && hexahackStatsQuery.data ? (
@@ -1082,7 +1082,7 @@ export function App() {
             />
           ) : !game ? (
             <>
-              <DailyGameIntro game="Hexaword" title="Trova la parola" onOpenTutorial={() => setHexawordTutorialOpen(true)}>
+              <DailyGameIntro title="Hexaword" onOpenTutorial={() => setHexawordTutorialOpen(true)}>
                 <strong className="correct">Verde</strong>: al posto giusto. <strong className="present">Giallo</strong>: altrove. <strong className="absent">Grigio</strong>: assente.
               </DailyGameIntro>
               <div className="play-area">
@@ -1091,7 +1091,7 @@ export function App() {
             </>
           ) : (
             <>
-              <DailyGameIntro game="Hexaword" title="Trova la parola" onOpenTutorial={() => setHexawordTutorialOpen(true)}>
+              <DailyGameIntro title="Hexaword" onOpenTutorial={() => setHexawordTutorialOpen(true)}>
                 <strong className="correct">Verde</strong>: al posto giusto. <strong className="present">Giallo</strong>: altrove. <strong className="absent">Grigio</strong>: assente.
               </DailyGameIntro>
               <div className="play-area">

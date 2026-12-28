@@ -112,7 +112,7 @@ export function HexatrapView({ today, userId, preview, inputBlocked, onError, on
   if (!today.available || !caseFile) {
     return (
       <div className="trap-view" aria-label="Hexatrap">
-        <DailyGameIntro game="Hexatrap" title="Il caso è in preparazione">Ogni notte un nuovo caso viene scritto e verificato. Riprova tra poco.</DailyGameIntro>
+        <DailyGameIntro title="Il caso è in preparazione">Il caso di oggi non è ancora pronto. Riprova tra poco.</DailyGameIntro>
       </div>
     );
   }
@@ -144,7 +144,7 @@ export function HexatrapView({ today, userId, preview, inputBlocked, onError, on
 
   return (
     <div className="trap-view" aria-label="Hexatrap">
-      <DailyGameIntro game={preview ? "Hexatrap · anteprima admin" : "Hexatrap · il caso del giorno"} title={caseFile.title}>
+      <DailyGameIntro title={preview ? `${caseFile.title} (anteprima)` : caseFile.title}>
         Chi dice il vero e chi mente? Indaga prima che scada il tempo.
       </DailyGameIntro>
       <CaseMeta caseFile={caseFile} />

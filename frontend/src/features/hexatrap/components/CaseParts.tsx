@@ -1,6 +1,6 @@
 import { Hourglass, ScrollText } from "lucide-react";
 import type { HexatrapCaseDto, HexatrapCharacterDto, HexatrapCharacterId, HexatrapGameDto, HexatrapReadingsDto } from "../../../types";
-import { capitalize, characterName, difficultyLabel, minutesLeft, type Suspicion } from "../hexatrapModel";
+import { characterName, difficultyLabel, minutesLeft, type Suspicion } from "../hexatrapModel";
 import { characterIcon } from "./icons";
 
 export function CaseClock({ caseFile, game }: { caseFile: HexatrapCaseDto; game: HexatrapGameDto | null }) {
@@ -17,7 +17,6 @@ export function CaseClock({ caseFile, game }: { caseFile: HexatrapCaseDto; game:
 export function CaseMeta({ caseFile }: { caseFile: HexatrapCaseDto }) {
   return (
     <p className="trap-meta">
-      <span className="trap-chip">{capitalize(caseFile.format)}</span>
       <span className="trap-chip" aria-label={`Difficoltà ${caseFile.difficulty} su 5: ${difficultyLabel(caseFile.difficulty)}`}>
         <span className="trap-dots" aria-hidden="true">{[1, 2, 3, 4, 5].map((n) => <i key={n} className={n <= caseFile.difficulty ? "on" : undefined} />)}</span>
         {difficultyLabel(caseFile.difficulty)}
