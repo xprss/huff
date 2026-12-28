@@ -177,7 +177,7 @@ export function AppHeader({
                   </button>
                   <button {...menuItemProps("leaderboard")} type="button" role="menuitem" onClick={onOpenLeaderboard}>
                     <Trophy size={18} />
-                    <span>Leaderboard</span>
+                    <span>Classifica</span>
                   </button>
                   {showAdmin ? (
                     <button {...menuItemProps("admin")} type="button" role="menuitem" onClick={onOpenAdmin}>

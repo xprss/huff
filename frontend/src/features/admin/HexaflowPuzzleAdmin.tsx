@@ -177,9 +177,7 @@ export function HexaflowPuzzleAdmin({ onSuccess, onError }: { onSuccess: (messag
       <section className="hexaflow-cms cms-library" aria-label="Puzzle Hexaflow">
         <header className="cms-library-header">
           <div>
-            <p className="cms-kicker">CMS · Hexaflow</p>
             <h2>Calendario puzzle</h2>
-            <p>Prepara, verifica e pubblica la sfida del giorno.</p>
           </div>
           <div className="cms-create-card">
             <label>
@@ -229,8 +227,7 @@ export function HexaflowPuzzleAdmin({ onSuccess, onError }: { onSuccess: (messag
       <header className="cms-editor-header">
         <button className="cms-back-button" type="button" onClick={() => { setIsNew(false); setDraft(null); setDate(null); }}><ChevronLeft size={18} />Calendario</button>
         <div>
-          <p className="cms-kicker">Puzzle del {formatDate(draft.puzzleDate)}</p>
-          <h2>{saved?.status === "PUBLISHED" ? "Puzzle pubblicato" : "Editor puzzle"}</h2>
+          <h2>Puzzle del {formatDate(draft.puzzleDate)}</h2>
         </div>
         <span className={`cms-status ${saved?.status?.toLowerCase() ?? "draft"}`}>{saved?.status === "PUBLISHED" ? "Pubblicato" : "Bozza"}</span>
       </header>

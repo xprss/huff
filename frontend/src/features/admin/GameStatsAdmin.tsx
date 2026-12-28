@@ -331,7 +331,7 @@ export function GameStatsAdmin({ adminId, onAuthRequired, onError, showHexatrap 
         <h2>hexAI</h2>
       </header>
       <section className="game-stats-daily-summaries" aria-label="Riepiloghi giornalieri">
-        <header><Bot size={18} /><div><strong>Riepilogo giornaliero</strong><small>Partite giocate e nuovi giocatori · generato ogni giorno a mezzanotte</small></div>
+        <header><Bot size={18} /><div><strong>Riepilogo giornaliero</strong></div>
           <button type="button" className="game-stats-summary-generate" onClick={() => generateDailySummary.mutate()} disabled={generateDailySummary.isPending} aria-label="Genera o aggiorna il riepilogo del giorno precedente">
             {generateDailySummary.isPending ? <LoaderCircle className="spin" size={14} /> : <RefreshCw size={14} />}
             {generateDailySummary.isPending ? "Genero…" : "Genera ora"}
