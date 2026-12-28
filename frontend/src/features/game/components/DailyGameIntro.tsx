@@ -2,12 +2,10 @@ import type { ReactNode } from "react";
 import { CircleHelp } from "lucide-react";
 
 export function DailyGameIntro({
-  game,
   title,
   onOpenTutorial,
   children
 }: {
-  game: string;
   title: string;
   onOpenTutorial?: () => void;
   children: ReactNode;
@@ -15,7 +13,6 @@ export function DailyGameIntro({
   return (
     <header className={`daily-game-intro ${onOpenTutorial ? "with-help" : ""}`}>
       <div>
-        <p className="eyebrow">{game}</p>
         <h2>{title}</h2>
         <p>{children}</p>
       </div>

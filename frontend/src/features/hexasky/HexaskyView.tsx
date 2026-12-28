@@ -63,7 +63,7 @@ export function HexaskyView({ today, busy, onCheck, onComplete, onError }: {
   }
   const checksLeft = Math.max(0, 2 - (game?.checksUsed ?? 0));
   return <section className="sky-shell" aria-label="Hexasky">
-    <header className="sky-heading"><div><p className="eyebrow">GRATTACIELO / {today.puzzleDate}</p><h2>Hexasky</h2></div><button className="tutorial-help" type="button" onClick={() => setTutorialOpen(true)} aria-label="Come si gioca"><CircleHelp size={20} /></button></header>
+    <header className="sky-heading"><div><h2>Hexasky</h2></div><button className="tutorial-help" type="button" onClick={() => setTutorialOpen(true)} aria-label="Come si gioca"><CircleHelp size={20} /></button></header>
     <p className="sky-intro">Ogni riga, colonna e quadrante 2×2 contiene 1–4 una sola volta. Gli indizi indicano quanti grattacieli sono visibili da quel lato.</p>
     <div className="sky-puzzle" aria-label="Griglia Hexasky e indizi di visibilità">
       <Clues className="top" clues={today.visibility.top} />

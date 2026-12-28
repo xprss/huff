@@ -69,7 +69,7 @@
 .trap-record svg { flex: none; margin-top: 3px; }
 .trap-readings { margin: 8px 0 0; display: grid; gap: 6px; }
 .trap-readings div { display: grid; gap: 2px; padding: 8px 10px; border-radius: 10px; background: var(--color-surface-soft, var(--trap-accent-soft)); font-size: .84rem; }
-.trap-readings dt { font-weight: 650; font-size: .76rem; text-transform: uppercase; letter-spacing: .02em; color: var(--color-muted); }
+.trap-readings dt { font-weight: 650; font-size: .76rem; color: var(--color-muted); }
 .trap-readings dd { margin: 0; line-height: 1.4; }
 .trap-readings .is-contradiction { outline: 2px solid var(--trap-no); }
 
@@ -148,7 +148,7 @@
 .trap-truth svg { flex: none; margin-top: 2px; }
 .trap-proof { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 8px; }
 .trap-proof li { line-height: 1.45; }
-.trap-proof small { display: block; color: var(--color-muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .03em; }
+.trap-proof small { display: block; color: var(--color-muted); font-size: .72rem; }
 .trap-epilogue { font-style: italic; }
 .trap-help ol { padding-left: 20px; display: grid; gap: 6px; line-height: 1.5; }
 .trap-help summary { cursor: pointer; font-weight: 650; min-height: 28px; }

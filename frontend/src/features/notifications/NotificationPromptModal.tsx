@@ -25,7 +25,7 @@ export function NotificationPromptModal({
             <span className="notification-prompt-icon" aria-hidden="true">
               <Bell size={21} />
             </span>
-            <h2 id="notification-prompt-title">Non perdere la prossima sfida</h2>
+            <h2 id="notification-prompt-title">Vuoi un promemoria?</h2>
           </div>
           <button className="close-button" type="button" onClick={onClose} aria-label="Chiudi">
             <X size={19} />
@@ -33,8 +33,8 @@ export function NotificationPromptModal({
         </header>
 
         <p>
-          Attiva le notifiche per ricevere un promemoria della parola quotidiana e gli aggiornamenti sulle tue
-          ricompense settimanali.
+          Ti avvisiamo quando esce la parola del giorno e quando si aggiornano le medaglie settimanali. Puoi disattivare
+          le notifiche dal menu.
         </p>
 
         <div className="notification-prompt-actions">

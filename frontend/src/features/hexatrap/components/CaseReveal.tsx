@@ -27,7 +27,6 @@ export function CaseReveal({ caseFile, game }: { caseFile: HexatrapCaseDto; game
   }
   return (
     <section className={`trap-panel trap-reveal trap-reveal--${game.outcome?.toLowerCase()}`} aria-labelledby="trap-reveal-title" tabIndex={-1}>
-      <p className="eyebrow">Verdetto emesso</p>
       <h3 id="trap-reveal-title">{outcomeTitle(game.outcome)}</h3>
       {game.outcome === "SOLVED" ? <p className="trap-points"><strong>{game.points}</strong> punti · {game.minutesUsed} minuti d'indagine</p> : null}
       <ul className="trap-truth">
@@ -60,7 +59,6 @@ export function CaseReveal({ caseFile, game }: { caseFile: HexatrapCaseDto; game
       <button type="button" className="trap-action" onClick={() => void share()}>
         {copied ? <Copy size={18} aria-hidden="true" /> : <Share2 size={18} aria-hidden="true" />}{copied ? "Risultato copiato" : "Condividi il risultato"}
       </button>
-      <p className="trap-hint">Domani un nuovo caso, scritto stanotte.</p>
     </section>
   );
 }

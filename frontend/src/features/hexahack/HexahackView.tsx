@@ -1,6 +1,6 @@
 import React from "react";
 import { createPortal } from "react-dom";
-import { Activity, ChevronRight, CircleHelp, Radio, Share2, ShieldCheck, X } from "lucide-react";
+import { CircleHelp, Share2, X } from "lucide-react";
 import type {
   HexahackGameDto,
   HexahackProbeActionDto,
@@ -13,17 +13,17 @@ import type {
 } from "../../types";
 
 const RANK_LABELS: Readonly<Record<HexahackRank, string>> = {
-  GHOST: "S · GHOST",
-  SHADOW: "A · SHADOW",
-  BREACH: "B · BREACH",
-  TRACED: "C · TRACED"
+  GHOST: "S · Ghost",
+  SHADOW: "A · Shadow",
+  BREACH: "B · Breach",
+  TRACED: "C · Traced"
 };
 
 const PROBE_LABELS: Readonly<Record<HexahackProbeType, string>> = {
-  PING: "PING",
-  BIT_SCAN: "BIT SCAN",
-  LINK_TRACE: "LINK TRACE",
-  CHECKSUM: "CHECKSUM"
+  PING: "Ping",
+  BIT_SCAN: "Bit scan",
+  LINK_TRACE: "Link trace",
+  CHECKSUM: "Checksum"
 };
 
 const TUTORIAL_STORAGE_KEY = "huff.hexahack.tutorial.v2";
@@ -111,7 +111,7 @@ export function HexahackView({
     if (!game || game.status !== "COMPLETED") return;
     const probes = game.log.filter((entry) => entry.kind === "PROBE").length;
     const text = [
-      `Hexahack · nodo ${game.puzzleDate}`,
+      `Hexahack · ${game.puzzleDate}`,
       `${RANK_LABELS[game.rank ?? "TRACED"]} · Stealth ${game.finalStealth}`,
       `${"◆".repeat(Math.min(probes, 12))}${probes > 12 ? "+" : ""} ${probes} sonde · ${game.wrongSubmissions} errori`
     ].join("\n");
@@ -126,19 +126,21 @@ export function HexahackView({
   return (
     <section className="hack-shell" aria-label="Hexahack">
       <header className="hack-heading">
-        <div><span className="hack-kicker">NODE/{today.puzzleDate}</span><h2>Hexahack</h2></div>
+        <div><h2>Hexahack</h2></div>
         <button className="tutorial-help" type="button" onClick={() => setTutorialOpen(true)} aria-label="Come si gioca"><CircleHelp size={20} /></button>
       </header>
 
-      <div className="hack-status-grid" aria-label="Telemetria nodo">
-        <div><span>Somma</span><strong>{today.freeClues.totalSum}</strong></div>
-        <div><span>Cifre distinte</span><strong>{today.freeClues.distinctDigits}</strong></div>
-        <div><span>Stealth</span><strong>{currentStealth}</strong></div>
-        <div><span>Rango previsto</span><strong>{RANK_LABELS[projectedRank]}</strong></div>
-      </div>
-      <div className="hack-stealth-track" role="meter" aria-label={`Stealth ${currentStealth}`} aria-valuemin={Math.min(0, currentStealth)} aria-valuenow={currentStealth} aria-valuemax={100}>
-        <span style={{ width: `${Math.max(0, Math.min(100, currentStealth))}%` }} />
-      </div>
+      {!completed ? <>
+        <div className="hack-status-grid" aria-label="Indizi e punteggio">
+          <div><span>Somma</span><strong>{today.freeClues.totalSum}</strong></div>
+          <div><span>Cifre distinte</span><strong>{today.freeClues.distinctDigits}</strong></div>
+          <div><span>Stealth</span><strong>{currentStealth}</strong></div>
+          <div><span>Rango previsto</span><strong>{RANK_LABELS[projectedRank]}</strong></div>
+        </div>
+        <div className="hack-stealth-track" role="meter" aria-label={`Stealth ${currentStealth}`} aria-valuemin={Math.min(0, currentStealth)} aria-valuenow={currentStealth} aria-valuemax={100}>
+          <span style={{ width: `${Math.max(0, Math.min(100, currentStealth))}%` }} />
+        </div>
+      </> : null}
 
       <div className="hack-code" role="group" aria-label="Codice di sei cifre">
         {digits.map((digit, index) => (
@@ -163,8 +165,8 @@ export function HexahackView({
         <AccessGranted game={game} stats={stats} onShare={() => void share()} />
       ) : (
         <div className="hack-workspace">
-          <section className="hack-console" aria-label="Console delle sonde">
-            <header><Radio size={17} /><strong>SONDE</strong><span>Costo {game?.totalCost ?? 0}</span></header>
+          <section className="hack-console" aria-label="Sonde">
+            <header><strong>Sonde</strong></header>
             <div className="hack-probe-controls">
               <div className="hack-probe-tabs" role="tablist" aria-label="Tipo di sonda">
                 {(Object.keys(PROBE_LABELS) as HexahackProbeType[]).map((type) => (
@@ -180,27 +182,26 @@ export function HexahackView({
                   <NumberSelect label="Seconda" value={otherPosition} values={[1, 2, 3, 4, 5, 6]} onChange={setOtherPosition} />
                 ) : null}
                 <button className="hack-execute" type="button" disabled={busy || otherPosition === position && (probeType === "LINK_TRACE" || probeType === "CHECKSUM")} onClick={() => void runProbe()}>
-                  Esegui <ChevronRight size={16} />
+                  Usa sonda
                 </button>
               </div>
             </div>
           </section>
 
-          <section className="hack-log" aria-label="Log persistente">
-            <header><Activity size={16} /><strong>LOG</strong><span>{game?.log.length ?? 0} eventi</span></header>
+          <section className="hack-log" aria-label="Risposte ricevute">
+            <header><strong>Risposte</strong></header>
             <div aria-live="polite">
               {game?.log.map((entry) => <LogLine entry={entry} key={entry.sequence} />)}
-              {!game?.log.length ? <p><span>000</span> In attesa di una decisione…</p> : null}
+              {!game?.log.length ? <p className="hack-log-empty">Qui compaiono le risposte delle sonde.</p> : null}
             </div>
           </section>
         </div>
       )}
 
       {!completed ? <button className="hack-inject" type="button" disabled={busy || digits.some((digit) => !digit)} onClick={() => void submitCode()}>
-        <ShieldCheck size={19} /> INJECT CODE
+        Invia il codice
       </button> : null}
 
-      <MasteryStats stats={stats} />
       {tutorialOpen ? <Tutorial onClose={() => { localStorage.setItem(TUTORIAL_STORAGE_KEY, "done"); setTutorialOpen(false); }} /> : null}
     </section>
   );
@@ -212,11 +213,22 @@ function NumberSelect({ label, value, values, onChange }: { label: string; value
 
 function LogLine({ entry }: { entry: NonNullable<HexahackGameDto["log"]>[number] }) {
   let line = "";
-  if (entry.probe) line = `${PROBE_LABELS[entry.probe.type]} · ${entry.probe.summary}`;
+  if (entry.probe) line = `${PROBE_LABELS[entry.probe.type]}: ${describeProbe(entry.probe)}`;
   if (entry.submission) line = entry.submission.granted
-    ? "INJECT CODE · ACCESS GRANTED"
-    : `INJECT CODE · ${entry.submission.correctPositions}/6 posizioni corrette`;
-  return <p><span>{String(entry.sequence).padStart(3, "0")}</span>{line}</p>;
+    ? "Codice corretto"
+    : `Codice ${entry.submission.code}: ${entry.submission.correctPositions} ${entry.submission.correctPositions === 1 ? "cifra" : "cifre"} su 6 al posto giusto`;
+  return <p><span>{entry.sequence}</span>{line}</p>;
+}
+
+/** The server summary is a technical English string; players read this one. */
+function describeProbe(probe: NonNullable<NonNullable<HexahackGameDto["log"]>[number]["probe"]>) {
+  const comparison = probe.comparison ? { BELOW: "minore di", EQUAL: "uguale a", ABOVE: "maggiore di" }[probe.comparison] : "";
+  switch (probe.type) {
+    case "PING": return `la cifra ${probe.position} è ${comparison} ${probe.threshold}`;
+    case "BIT_SCAN": return `la cifra ${probe.position} è ${probe.parity === "EVEN" ? "pari" : "dispari"}`;
+    case "LINK_TRACE": return `la cifra ${probe.position} è ${comparison === "uguale a" ? "uguale alla" : comparison === "minore di" ? "minore della" : "maggiore della"} ${probe.otherPosition}`;
+    case "CHECKSUM": return `le cifre ${probe.position} e ${probe.otherPosition} sommano ${probe.sum}`;
+  }
 }
 
 function AccessGranted({ game, stats, onShare }: { game: HexahackGameDto; stats: HexahackStatsDto; onShare: () => void }) {
@@ -230,42 +242,23 @@ function AccessGranted({ game, stats, onShare }: { game: HexahackGameDto; stats:
     : game.finalStealth >= previousAverage ? `+${Math.round(game.finalStealth - previousAverage)} sulla tua media`
       : `${Math.round(game.finalStealth - previousAverage)} sotto la tua media`;
   return <section className="hack-granted" aria-live="polite">
-    <span>ACCESS GRANTED</span>
     <h3>{RANK_LABELS[game.rank ?? "TRACED"]}</h3>
-    <div><strong>{game.finalStealth}</strong><small>STEALTH</small></div>
-    <p>{game.log.length} decisioni · costo {game.totalCost} · {game.wrongSubmissions} errori</p>
+    <div><strong>{game.finalStealth}</strong><small>stealth</small></div>
+    <p>{game.log.length} mosse · costo {game.totalCost} · {game.wrongSubmissions} {game.wrongSubmissions === 1 ? "errore" : "errori"}</p>
     <p>{comparison}</p>
     <button type="button" onClick={onShare}><Share2 size={17} /> Condividi senza spoiler</button>
-  </section>;
-}
-
-function MasteryStats({ stats }: { stats: HexahackStatsDto }) {
-  return <section className="hack-mastery" aria-label="Maestria Hexahack">
-    <header><strong>MAESTRIA</strong><span>ultimi 30 nodi</span></header>
-    <div className="hack-metrics">
-      <div><strong>{stats.completedAccesses}</strong><span>Accessi</span></div>
-      <div><strong>{stats.averageStealth}</strong><span>Media</span></div>
-      <div><strong>{stats.bestStealth}</strong><span>Migliore</span></div>
-      <div><strong>{stats.currentStreak}</strong><span>Serie</span></div>
-    </div>
-    <div className="hack-ranks" aria-label="Distribuzione ranghi">
-      {(Object.keys(RANK_LABELS) as HexahackRank[]).map((rank) => <span key={rank}>{RANK_LABELS[rank]} <strong>{stats.rankDistribution[rank] ?? 0}</strong></span>)}
-    </div>
-    <div className="hack-calendar">
-      {stats.last30Nodes.map((node) => <span className={node.completed ? `rank-${node.rank?.toLowerCase()}` : "empty"} title={`${node.puzzleDate}${node.completed ? ` · ${node.rank} · ${node.stealth}` : " · non completato"}`} aria-label={`${node.puzzleDate}${node.completed ? `, rango ${node.rank}, Stealth ${node.stealth}` : ", non completato"}`} key={node.puzzleDate} />)}
-    </div>
   </section>;
 }
 
 function Tutorial({ onClose }: { onClose: () => void }) {
   const [step, setStep] = React.useState(0);
   const steps = [
-    ["OBIETTIVO", "Ogni giorno devi ricostruire un codice di sei cifre. Somma totale e numero di cifre distinte sono indizi gratuiti: usali per escludere combinazioni."],
-    ["PING · costo 1", "Scegli una posizione e una soglia: PING risponde se la cifra è minore, uguale o maggiore. Ad esempio, “posizione 1 = 2” fissa subito quella cifra."],
-    ["BIT SCAN · costo 1", "BIT SCAN rivela soltanto la parità della cifra scelta: pari o dispari. È utile per dimezzare le possibilità quando non ti serve un valore esatto."],
-    ["LINK TRACE · costo 1", "Confronta due posizioni diverse: scopri se la prima cifra è minore, uguale o maggiore della seconda. Combina questi rapporti con PING e BIT SCAN."],
-    ["CHECKSUM · costo 2", "Somma due posizioni diverse. Per esempio, se 1 + 2 = 5 e PING conferma che la posizione 1 è 2, allora la posizione 2 è 3."],
-    ["INJECT CODE", "Inserisci le sei cifre quando hai una soluzione. Un tentativo errato indica quante posizioni sono esatte, ma costa 5 Stealth; ogni punto costo delle sonde ne sottrae 2. Meno costo ed errori significano un rango migliore."]
+    ["Obiettivo", "Ogni giorno devi ricostruire un codice di sei cifre. Somma totale e numero di cifre distinte sono indizi gratuiti: usali per escludere combinazioni."],
+    ["Ping · costo 1", "Scegli una posizione e una soglia: Ping risponde se la cifra è minore, uguale o maggiore. Ad esempio, “posizione 1 = 2” fissa subito quella cifra."],
+    ["Bit scan · costo 1", "Bit scan rivela soltanto la parità della cifra scelta: pari o dispari. È utile per dimezzare le possibilità quando non ti serve un valore esatto."],
+    ["Link trace · costo 1", "Confronta due posizioni diverse: scopri se la prima cifra è minore, uguale o maggiore della seconda. Combina questi rapporti con Ping e Bit scan."],
+    ["Checksum · costo 2", "Somma due posizioni diverse. Per esempio, se 1 + 2 = 5 e Ping conferma che la posizione 1 è 2, allora la posizione 2 è 3."],
+    ["Invia il codice", "Inserisci le sei cifre quando hai una soluzione. Un tentativo errato indica quante posizioni sono esatte, ma costa 5 punti stealth; ogni punto costo delle sonde ne sottrae 2. Meno costo ed errori significano un rango migliore."]
   ] as const;
   const trainingCode = step >= 4 ? ["2", "3", "?", "?", "?", "?"] : step >= 1 ? ["2", "?", "?", "?", "?", "?"] : ["?", "?", "?", "?", "?", "?"];
   return createPortal(<div className="modal-backdrop" role="presentation" onMouseDown={onClose}>
@@ -274,10 +267,10 @@ function Tutorial({ onClose }: { onClose: () => void }) {
         <h2 id="hack-tutorial-title">Come si gioca a Hexahack</h2>
         <button className="close-button" type="button" onClick={onClose} aria-label="Chiudi"><X size={19} /></button>
       </header>
-      <span className="hack-kicker">TRAINING NODE · {step + 1}/{steps.length}</span>
+      <span className="hack-kicker">{step + 1} di {steps.length}</span>
       <div className="hack-tutorial-code" aria-hidden="true">{trainingCode.map((digit, index) => <i key={index}>{digit}</i>)}</div>
       <strong>{steps[step][0]}</strong><p>{steps[step][1]}</p>
-      <button className="hack-execute" type="button" onClick={() => step === steps.length - 1 ? onClose() : setStep(step + 1)}>{step === steps.length - 1 ? "Entra nel nodo" : "Continua"} <ChevronRight size={16} /></button>
+      <button className="hack-execute" type="button" onClick={() => step === steps.length - 1 ? onClose() : setStep(step + 1)}>{step === steps.length - 1 ? "Inizia" : "Continua"}</button>
     </section>
   </div>, document.body);
 }

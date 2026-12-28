@@ -258,7 +258,7 @@ export function AdminView({
                 <span className="admin-player-badges">
                   {player.admin ? <span>Admin</span> : null}
                   {player.starAvailable ? <span>Stella</span> : null}
-                  <span>{player.authenticated ? "Google" : "Anon"}</span>
+                  {player.authenticated ? null : <span>Anonimo</span>}
                 </span>
               </button>
             ))}

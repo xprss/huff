@@ -49,12 +49,9 @@
 .eco-token.blocked > i { outline: 2px dotted var(--color-text); outline-offset: 5px; }
 .eco-board.solved { box-shadow: 0 0 0 6px var(--color-surface), 0 0 35px color-mix(in srgb, var(--eco-violet) 14%, transparent); }
 .eco-queue { display: flex; align-items: center; gap: 8px; width: min(100%, 330px); margin: 18px auto 12px; }
-.eco-queue > div:first-child { flex: 1; padding-right: 5px; }
-.eco-queue strong { display: block; font-size: .8rem; font-weight: 650; }
-.eco-queue > div:first-child > span { display: block; margin-top: 5px; max-width: 140px; font-size: .67rem; line-height: 1.5; color: var(--color-muted); }
+.eco-queue strong { display: block; font-size: .8rem; font-weight: 650; flex: 1; }
 .eco-queued { width: 62px; display: grid; justify-items: center; padding: 7px 4px; border-radius: 12px; background: var(--color-surface); border: 1px solid var(--color-surface-border); }
 .eco-queued.next { border-color: color-mix(in srgb, var(--eco-violet) 40%, var(--color-surface-border)); background: color-mix(in srgb, var(--eco-violet) 6%, var(--color-surface)); }
-.eco-queued small { font-size: .57rem; color: var(--color-muted); }
 .eco-queued > span { font-size: 1.45rem; line-height: 1.3; color: var(--eco-violet); }
 .eco-queued b { font-size: .57rem; font-weight: 500; }
 .eco-controls { display: grid; grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(3, 46px); justify-content: center; gap: 5px; margin: 13px 0 8px; }

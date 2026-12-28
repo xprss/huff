@@ -61,9 +61,9 @@ export function GameBoard({
     <div className="game-board-wrap">
       {game.canChangeMode ? (
         <ModeSelection modes={modes} selectedMode={game.mode} compact onSelect={onSelectMode} />
-      ) : (
+      ) : game.mode !== "CLASSIC" ? (
         <div className="mode-badge">{game.modeLabel}</div>
-      )}
+      ) : null}
       {game.kitten.canUse ? (
         <button className="kitten-button" type="button" onClick={onUseKitten}>
           <span>🐱 Usa gattino</span>

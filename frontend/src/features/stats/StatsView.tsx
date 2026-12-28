@@ -38,8 +38,7 @@ export function StatsPanel({ stats }: { stats: StatsDto | null }) {
 }
 
 export function HexahackStatsPanel({ stats }: { stats: HexahackStatsDto }) {
-  return <section className="hack-mastery" aria-label="Maestria Hexahack">
-    <header><strong>MAESTRIA</strong><span>ultimi 30 nodi</span></header>
+  return <section className="hack-mastery" aria-label="Statistiche Hexahack">
     <div className="hack-metrics">
       <div><strong>{stats.completedAccesses}</strong><span>Accessi</span></div>
       <div><strong>{stats.averageStealth}</strong><span>Media</span></div>
@@ -65,11 +64,11 @@ export function HexaflowStatsPanel({ stats }: { stats: HexaflowStatsDto }) {
 }
 
 export function HexaecoStatsPanel({ stats }: { stats: HexaecoStatsDto }) {
-  return <><div className="stat-grid"><Metric label="Completate" value={stats.completed}/><Metric label="Serie" value={stats.currentStreak}/><Metric label="Record" value={stats.maxStreak}/></div><p className="account-note">Ogni arrivo conta. Nessun voto, nessuna fretta.</p></>;
+  return <div className="stat-grid"><Metric label="Completate" value={stats.completed}/><Metric label="Serie" value={stats.currentStreak}/><Metric label="Record" value={stats.maxStreak}/></div>;
 }
 
 export function HexatrapStatsPanel({ stats }: { stats: HexatrapStatsDto }) {
-  return <><div className="stat-grid"><Metric label="Iniziati" value={stats.started}/><Metric label="Risolti" value={stats.won}/><Metric label="Mancati" value={stats.lost}/><Metric label="Serie" value={stats.currentStreak}/><Metric label="Record serie" value={stats.maxStreak}/><Metric label="Punti medi" value={Math.round(stats.averagePoints)}/><Metric label="Punti migliori" value={stats.bestPoints ?? "—"}/><Metric label="Minuti medi" value={stats.averageMinutes.toFixed(0)}/></div><p className="account-note">Punti medi e migliori si riferiscono ai casi risolti; i minuti medi a tutti i verdetti.</p></>;
+  return <><div className="stat-grid"><Metric label="Iniziati" value={stats.started}/><Metric label="Risolti" value={stats.won}/><Metric label="Mancati" value={stats.lost}/><Metric label="Serie" value={stats.currentStreak}/><Metric label="Record serie" value={stats.maxStreak}/><Metric label="Punti medi" value={Math.round(stats.averagePoints)}/><Metric label="Punti migliori" value={stats.bestPoints ?? "—"}/><Metric label="Minuti medi" value={stats.averageMinutes.toFixed(0)}/></div></>;
 }
 
 export function StatsView({ stats, active: requested, onChangeGame, showHexatrap }: {
@@ -80,12 +79,11 @@ export function StatsView({ stats, active: requested, onChangeGame, showHexatrap
 }) {
   const active: StatsGame = !showHexatrap && requested === "hexatrap" ? "overall" : requested;
   const selected = active === "hexahack" || active === "hexasky" || active === "hexaflow" || active === "hexaeco" || active === "hexatrap" ? null : stats[active];
-  const titles = { overall: "Il quadro completo", hexaword: "Le tue parole vincenti", hexahack: "La tua maestria nei codici", hexasky: "La tua prospettiva", hexaflow: "Il tuo Flusso", hexastar: "Le tue intuizioni", hexaeco: "La tua sincronia", hexatrap: "Le tue deduzioni" };
+  const titles = { overall: "Tutti i giochi", hexaword: "Hexaword", hexahack: "Hexahack", hexasky: "Hexasky", hexaflow: "Hexaflow", hexastar: "Hexastar", hexaeco: "Hexaeco", hexatrap: "Hexatrap" };
   return (
     <section className="stats-view" aria-label="Le tue statistiche">
       <StatsTabs active={active} onChange={onChangeGame} showHexatrap={showHexatrap} />
       <section className="account-panel stats-detail" aria-label={titles[active]}>
-        <h3>{titles[active]}</h3>
         {active === "hexatrap" ? <HexatrapStatsPanel stats={stats.hexatrap}/> : active === "hexahack" ? <HexahackStatsPanel stats={stats.hexahack} /> : active === "hexasky" ? <HexaskyStatsPanel stats={stats.hexasky} /> : active === "hexaflow" ? <HexaflowStatsPanel stats={stats.hexaflow}/> : active === "hexaeco" ? <HexaecoStatsPanel stats={stats.hexaeco}/> : <StatsPanel stats={selected} />}
       </section>
     </section>

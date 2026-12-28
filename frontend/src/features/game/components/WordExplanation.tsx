@@ -26,7 +26,6 @@ export function WordExplanation({ game, puzzleDate, onReady }: {
 
   if (!explanation && !pending) return null;
   return <section className={`word-explanation${explanation ? "" : " is-loading"}`} aria-label="Spiegazione" aria-busy={!explanation}>
-    <p className="eyebrow">Spiegazione</p>
     {explanation
       ? <p className="word-explanation-text">{explanation}</p>
       : <span className="word-explanation-placeholder" aria-hidden="true"><i/><i/></span>}
