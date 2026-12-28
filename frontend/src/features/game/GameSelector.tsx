@@ -51,13 +51,13 @@ export function GameSelector({
   };
 
   const games: { id: PuzzleKind; name: string; description: string; completed: boolean; available: boolean; unavailableLabel?: string; onPlay: () => void }[] = [
-    { id: "word", name: "Hexaword", description: "Trova la parola di sei lettere.", completed: hexawordCompleted, available: true, onPlay: onHexaword },
-    { id: "hack", name: "Hexahack", description: "Scopri il codice di sei cifre.", completed: hexahackCompleted, available: true, onPlay: onHexahack },
-    { id: "sky", name: "Hexasky", description: "Disponi i grattacieli.", completed: hexaskyCompleted, available: true, onPlay: onHexasky },
-    { id: "flow", name: "Hexaflow", description: "Trova le parole del tema.", completed: hexaflowCompleted, available: hexaflowAvailable, onPlay: onHexaflow },
-    { id: "star", name: "Hexastar", description: "Trova la parola, sillaba per sillaba.", completed: hexastarCompleted, available: true, onPlay: onHexastar },
-    { id: "eco", name: "Hexaeco", description: "Porta due luci al traguardo.", completed: hexaecoCompleted, available: true, onPlay: onHexaeco },
-    ...(hexatrapVisible ? [{ id: "trap" as const, name: hexatrapPreview ? "Hexatrap · anteprima" : "Hexatrap", description: "Scopri chi mente.", completed: hexatrapCompleted, available: hexatrapAvailable, unavailableLabel: "Caso in preparazione", onPlay: onHexatrap }] : [])
+    { id: "word", name: "Hexaword", description: "Indovina la parola segreta di 6 lettere con gli indizi di colore.", completed: hexawordCompleted, available: true, onPlay: onHexaword },
+    { id: "hack", name: "Hexahack", description: "Decifra il codice a 6 cifre massimizzando il tuo stealth.", completed: hexahackCompleted, available: true, onPlay: onHexahack },
+    { id: "sky", name: "Hexasky", description: "Costruisci lo skyline rispettando le visibilità prospettiche.", completed: hexaskyCompleted, available: true, onPlay: onHexasky },
+    { id: "flow", name: "Hexaflow", description: "Collega le lettere adiacenti per completare il flusso continuo.", completed: hexaflowCompleted, available: hexaflowAvailable, onPlay: onHexaflow },
+    { id: "star", name: "Hexastar", description: "Combina le tessere sillabiche per ricostruire la griglia.", completed: hexastarCompleted, available: true, onPlay: onHexastar },
+    { id: "eco", name: "Hexaeco", description: "Pianifica la traiettoria e sincronizza la luce con la sua eco.", completed: hexaecoCompleted, available: true, onPlay: onHexaeco },
+    ...(hexatrapVisible ? [{ id: "trap" as const, name: hexatrapPreview ? "Hexatrap · anteprima" : "Hexatrap", description: "Un caso al giorno: chi dice il vero e chi mente?", completed: hexatrapCompleted, available: hexatrapAvailable, unavailableLabel: "Caso in preparazione", onPlay: onHexatrap }] : [])
   ];
 
   return (
@@ -75,12 +75,12 @@ export function GameSelector({
             <PuzzleArtwork kind={game.id} />
             <span className="puzzle-card-copy">
               <strong>{game.name}</strong>
-              <span>{game.available ? game.description : game.unavailableLabel ?? "In arrivo"}</span>
+              <span>{game.available ? game.description : "Nuova sfida in arrivo."}</span>
             </span>
-            {game.available && game.completed ? <span className="puzzle-card-cta">
-              Risultato
-              <ArrowRight size={15} strokeWidth={2.5} aria-hidden="true" />
-            </span> : null}
+            <span className="puzzle-card-cta">
+              {!game.available ? game.unavailableLabel ?? "In arrivo" : game.completed ? "Risultato" : "Gioca"}
+              {game.available ? <ArrowRight size={15} strokeWidth={2.5} aria-hidden="true" /> : null}
+            </span>
           </button>
         ))}
       </div>
